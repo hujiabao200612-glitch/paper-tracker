@@ -1,6 +1,552 @@
 {
  "papers": [
   {
+   "arxivId": "2612.00733",
+   "title": "MESH: Co-Evolving Beliefs and Solutions for Recursively Self-Improving Discovery",
+   "authors": [
+    "Sizhe Tang",
+    "Tian Lan"
+   ],
+   "url": "https://arxiv.org/abs/2612.00733",
+   "publishedAt": "2026-12-01",
+   "zhSummary": "提出 MESH 框架，让发现型 agent 把“信念”显式化：每个候选方案背后挂一个工作假设（目标、机制、干预与预期结果），执行结果既给方案打分，也作为支持或反驳假设的证据；信念按已产生的改进竞争执行预算，表现好的假设可获得一连串执行来打磨干预，高层 agent 定期依据共享搜索历史联合修正全部信念。在 MLGym 与 MLE-bench 的 19 个任务上，MESH 在 17 个上取得最好成绩。值得看：它把递归自改进从“按分数搜树”推进到“按证据修正信念”，与“信念如何量化、何时停手”的问题直接相关。",
+   "category": "递归自改进 RSI"
+  },
+  {
+   "arxivId": "2612.00939",
+   "title": "Mixture of Policies: Routing Generalist, Specialist, and Self-Improving Policies for BEHAVIOR-1K 2026",
+   "authors": [
+    "Wei Han",
+    "Zixuan Zhou",
+    "Guanglong Huang",
+    "Marco Orsingher",
+    "Jiankun Li",
+    "Hengyang Lu"
+   ],
+   "url": "https://arxiv.org/abs/2612.00939",
+   "publishedAt": "2026-12-01",
+   "zhSummary": "BEHAVIOR-1K 2026 挑战方案：在 OmniGibson 中用 R1Pro 移动机械臂完成 100 个长程家务任务，方案是按任务路由的三类策略混合：通用策略 π0.5、逐任务微调的 specialist（全参数或 LoRA），以及物理递归自改进——由 Claude Code 读回放记录与人类观察、为冻结策略编写任务与运动规划 wrapper、在仿真器里迭代，完全不做训练。逐级叠加后成功率从 17.9% 升至 30.4%，其中 RSI 单独把 15 个任务的成功数从 11/150 提升到 81/150。值得看：RSI 在真实机器人任务上的落地形态，“不训练、只改 wrapper”的自我改进路线。",
+   "category": "递归自改进 RSI"
+  },
+  {
+   "arxivId": "2612.02327",
+   "title": "A PAC Theory of Post-Training: Feasibility, Compounding, and Internalization",
+   "authors": [
+    "Nam H. Le"
+   ],
+   "url": "https://arxiv.org/abs/2612.02327",
+   "publishedAt": "2026-12-01",
+   "zhSummary": "为后训练补上缺失的学习理论：把后训练建模为 rollout learner，其唯一信息来源是 n 个采样回答的组平均奖励；组均值的 Hoeffding 精度 Θ(1/√n) 组织了全部现象——可见性定理（出现概率低于 1/n 的正确模式可能在从未被采样到的情况下被抹除）、可行性边界（推理算力预算 c 与 n·c·p0 越过常数时，目标从指数级不可学翻转为廉价可学）、迭代蒸馏的复合条件，以及把推理时算力编译进权重的可/不可行二分。表格策略与小 transformer 上的仿真定量复现了该边界，并揭示一个陷阱：预算准确率饱和后组相对优势消失，内化所需的信号恰在推理循环成功时死去。值得看：把“后训练是创造能力还是 sharpen 已有能力”的争论第一次放进 PAC 框架，每个界都给出可测量的训练处方。",
+   "category": "后训练与对齐"
+  },
+  {
+   "arxivId": "2612.02061",
+   "title": "Generative Curation Yields Bigger and Better Data for Pretraining LLMs",
+   "authors": [
+    "Michael J. Ryan",
+    "William Held",
+    "Suhas Kotha",
+    "Yejin Choi",
+    "Diyi Yang",
+    "Percy Liang"
+   ],
+   "url": "https://arxiv.org/abs/2612.02061",
+   "publishedAt": "2026-12-01",
+   "zhSummary": "用 LLM 做生成式数据 curation，替代预训练数据清洗中的启发式规则与分类器：LLM 按自然语言规范把原始 HTML 转成训练文本或直接丢弃。在同一 Common Crawl 数据池上，GC-LLM 产出的 token 数是 DCLM 的 13.5 倍、Nemotron-CC 的 1.3 倍；在 157M–2.9B 模型上，bits-per-byte 比两个基线低最多 12.9%。为落到网级规模，作者把 LLM curation 蒸馏为 FastText 加 26M transformer 加 68M BERT 的级联 GC-Cascade，与 LLM curator 的过滤决策一致率 94.6%，并据此构建 17.1T token 的 Atlantic-CC 数据集，代码与模型全部开源。值得看：数据 curation 从“规则加分类器”升级为“LLM 加蒸馏级联”，并直接给出一个 17T 的新预训练数据集。",
+   "category": "大模型预训练与 Scaling"
+  },
+  {
+   "arxivId": "2612.02436",
+   "title": "When Budget Forcing Fails: Forced \"Wait\" Extensions Add Little Beyond the Token Cap and Run-to-Run Noise",
+   "authors": [
+    "Luis Leal"
+   ],
+   "url": "https://arxiv.org/abs/2612.02436",
+   "publishedAt": "2026-12-01",
+   "zhSummary": "对 s1 的 budget forcing 做大规模清算：用约 41 万条生成回答与 s1 官方公开输出的配对重分析，区分“截断效应”与“强制 Wait 延长效应”。结论是四次强制 Wait 只让 s1-32B 在 150 道竞赛题上提升 0.67 分（95% 置信区间包含 0），代价是多花 28% 的思考 token；而把思考截断在 2000 token 则要掉 10.8 分——所谓的 scaling 曲线其实是截断曲线；s1 原文的 headline 增益不过是 30 道题里的 2 道（p=0.50）。值得看：给推理时“多想一会儿到底值不值”一个带置信区间的否定答案，也提醒小样本评测里 6.7 分的“提升”有 6%–23% 的概率纯属噪声。",
+   "category": "推理"
+  },
+  {
+   "arxivId": "2612.02448",
+   "title": "Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning",
+   "authors": [
+    "Ruixiang Zhang"
+   ],
+   "url": "https://arxiv.org/abs/2612.02448",
+   "publishedAt": "2026-12-01",
+   "zhSummary": "解决 LLM 强化学习中 rollout 引擎与训练引擎数值不一致引入的策略梯度漂移：已有的分数中心化只在 token 级抵消漂移，但序列级 RL 用单个有界重要性比率给整条回答加权，token 级中心化留下了可观残差。作者提出序列级分数中心化 SeqSC，对每个 token 减去其期望加权分数，并以均值为 1 的运行比率做可选停止，使期望权重在每个前缀上都有闭式解、中心化对任意策略与采样器都精确。在 Seq-TIS、GSPO、TOPR 三种序列级 RL 方法上，SeqSC 让 Qwen3 4B–30B 在量化、噪声、过期采样器下零崩溃，15 种失配设定下平均准确率比 token 级中心化高 6.6–14.6 分。值得看：让 MoE 的 RL 后训练无需 routing replay 也能稳定跑，是工程上很实在的一块拼图。",
+   "category": "强化学习"
+  },
+  {
+   "arxivId": "2612.02432",
+   "title": "OpenEmbed: A Family of Frontier Multimodal Embedding Models with Open Data, Code, and Weights",
+   "authors": [
+    "Yanqing Liu",
+    "Letian Zhang",
+    "Huaxiu Yao",
+    "Zeyu Zheng",
+    "Yuyin Zhou",
+    "Cihang Xie"
+   ],
+   "url": "https://arxiv.org/abs/2612.02432",
+   "publishedAt": "2026-12-01",
+   "zhSummary": "针对“业界最强的多模态 embedding 模型只给 API 或只给权重、不给数据与配方”的问题，推出 0.8B–9B 的 OpenEmbed 家族，后训练数据、代码与权重全部开源。基于 Qwen3.5 底座、在 122 个数据集（5100 万对 query-target）上用对比学习加解耦蒸馏的两阶段配方训练；9B 版在 MMEB-V2 的 36 个图像任务上得 81.1 分（grounding 单项 97.6，SOTA），24 个视觉文档任务 82.4 分；2B 版比此前最强的全开源同级模型高 14 分。值得看：第一个在性能上逼近工业界 API 的全开源多模态 embedding 家族，检索、grounding、文档理解都可直接用。",
+   "category": "视觉语言模型"
+  },
+  {
+   "arxivId": "2612.02452",
+   "title": "CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models",
+   "authors": [
+    "Junyuan Xiao",
+    "Yawen Shao",
+    "Siyu Ren",
+    "Xin Zhou",
+    "Jingqi Tian",
+    "Cheng Chen",
+    "Kepan Nan",
+    "Chen Zhao",
+    "Zhennan Chen",
+    "Zhehan Kan",
+    "Yanlin Liu",
+    "FengJiao Chen",
+    "Xuezhi Cao",
+    "Wenming Yang",
+    "Dingkang Liang"
+   ],
+   "url": "https://arxiv.org/abs/2612.02452",
+   "publishedAt": "2026-12-01",
+   "zhSummary": "交互式视频世界模型常在视角变化与长程探索中丢失场景身份与几何，CohereWorld 用 RL 后训练补这一课：引入两个互补奖励——跨动作分支一致性奖励（对齐共享历史下噪声匹配的不同动作分支的共见内容）与长程回路一致性奖励（在闭合相机轨迹的位姿匹配重访点上评估场景恢复），两者都结合语义与几何反馈，再与动作跟随、视觉质量反馈组成三级奖励框架，分阶段训练。作者同时发布 CohereBench 与 CohereData 用于一致性训练与评测，实验在 CohereBench 上取得领先的跨动作与回路一致性，在 VBench 上也提升了主体与背景一致性。值得看：把“世界模型要记住场景”做成可优化的奖励信号，是世界模型从“会生成”走向“可探索”的关键一步。",
+   "category": "强化学习"
+  },
+  {
+   "arxivId": "2612.02298",
+   "title": "WebRelay: Plan-First Synthesis of Verifiable Long-Horizon Tasks for Browser Agents",
+   "authors": [
+    "Chenting Xu",
+    "Chuang Peng",
+    "Zilin Guo",
+    "Qiang Lin",
+    "Yichen Liu",
+    "Tiankuo Yao",
+    "Mingqian Li",
+    "Zheng Ma",
+    "Zehuan Wu",
+    "Lewei Lu",
+    "Dan Xu"
+   ],
+   "url": "https://arxiv.org/abs/2612.02298",
+   "publishedAt": "2026-12-01",
+   "zhSummary": "针对浏览器 agent 的长程任务评测失真问题：agent 常凭参数知识而非页面内容作答，而只看答案的评分又发现不了这类失败。WebRelay 用“先定计划、后写措辞”的合成框架，在 517 个站点的类型化信息流图上先锁定跨站路线、可交付物与可沿轨迹检验的要求，再生成 3,549 个任务，并精选出 100 个人工审核的真实联网任务 LH-LiveWeb，从产物、过程、答案三层评分。结果显示七个前沿模型严格成功率 45%–70%，而只看答案的评分会高估 18–33 个百分点；仅用 733 条验证轨迹微调 Qwen3.5-27B，就把严格成功率从 14.7% 提到 57.3%。值得看：它同时给出一个更诚实的浏览器 agent 基准和一条便宜有效的训练路线。",
+   "category": "智能体"
+  },
+  {
+   "arxivId": "2612.01902",
+   "title": "PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention",
+   "authors": [
+    "Kumar Krishna Agrawal",
+    "Vihaan Thaker",
+    "Keshaw Ranjan",
+    "Prithvi Dixit",
+    "Aditya Desai"
+   ],
+   "url": "https://arxiv.org/abs/2612.01902",
+   "publishedAt": "2026-12-01",
+   "zhSummary": "训练免费的上下文扩展，目标是把 32K–256K 训练窗口的模型用到百万级 token：两个挑战是超长上下文下注意力分布偏移与二次方算力。PickPack 在一次 FlashAttention 里组合两个算子：Pack 把每个 query-key 对映射到训练窗口内的相对位置，Pick 用 pre-softmax logits 动态决定跳过哪些 key 块。在 50% 稀疏度下，PickPack 在 8 个 Qwen3 模型尺寸与上下文长度组合中的 7 个上比单用 Pack 更准且快最多 1.2 倍；在 128K 到 100 万 token 上比 Qwen 官方配方准 1.0–11.0 分，在 400 万 token（Qwen3.5-9B 训练窗口的 16 倍）上准 11.6 分。值得看：agent 任务越长、历史越长，免训练扩到百万上下文正是刚需。",
+   "category": "长上下文"
+  },
+  {
+   "arxivId": "2612.02056",
+   "title": "Beyond Pointwise: Learning Global Ranking Preferences for Efficient LLM Reranking",
+   "authors": [
+    "Lei Huang",
+    "Jingrong Xie",
+    "Peiying Wang",
+    "Jiawei Li",
+    "Xianglong Zhai"
+   ],
+   "url": "https://arxiv.org/abs/2612.02056",
+   "publishedAt": "2026-12-01",
+   "category": "RAG 与检索",
+   "zhSummary": "已接收 AAAI 2027。逐点式重排器推理快但学不到候选间的全局排序偏好，列表式能学偏好但推理慢；GloP 把比较感知的训练与列表式部署解耦，训练时按查询分组、用 RankNet 学习排序偏好，推理时恢复逐点打分。在 BEIR、BRIGHT、TREC-DL 三个基准和三种骨干上全面优于同类逐点与列表式方法，NDCG@10 平均最高，且作为即插即用目标能提升已有微调重排器 12 项聚合结果中的 11 项。值得看：它证明全局排序偏好可以不付出列表式推理代价就能拿到。"
+  },
+  {
+   "arxivId": "2612.02027",
+   "title": "Trajectory-Cost Optimization for Multi-Stage LLM Routing with Finite-Sample Deployment Guarantees",
+   "authors": [
+    "Xueyang Li",
+    "Naihao Xu",
+    "Gelei Xu",
+    "Ching-Hao Chiu",
+    "Kun Huang",
+    "Danny Z. Chen",
+    "Yiyu Shi"
+   ],
+   "url": "https://arxiv.org/abs/2612.02027",
+   "publishedAt": "2026-12-01",
+   "category": "高效推理与部署",
+   "zhSummary": "已接收 AAAI 2027 主技术轨道。多阶段 LLM 路由靠逐次调用决定提交答案、升级模型或转人工来降本，但现有方法缺乏有限样本部署保证；BABR 提出边界自适应 Bellman 路由，在选择性风险与最低自动化覆盖率双约束下最小化期望轨迹成本，并对所选策略给出有限样本认证。理论上给出策略结构、近最优性与联合部署有效性保证，实验中配对轨迹成本优于拓扑匹配的强基线。值得看：把“省钱”和“可证明安全部署”结合在一起的路由框架。"
+  },
+  {
+   "arxivId": "2612.01797",
+   "title": "SAVE-CoT: Stepwise Actionable Verification for Evidence-Grounded Chain-of-Thought",
+   "authors": [
+    "Xiping Li",
+    "Jianghong Ma"
+   ],
+   "url": "https://arxiv.org/abs/2612.01797",
+   "publishedAt": "2026-12-01",
+   "category": "推理",
+   "zhSummary": "已接收 AAAI-27 主技术轨道。视觉思维链需要把推理步骤锚定在视觉证据上，但现有方法或只做绑定结构、或只做证据获取，且证据不足时反而会放大幻觉；SAVE-CoT 把每一步当作待验证的“断言”，用迭代证据评估筛掉噪声证据、用严格步骤验证抑制幻觉累积，再把验证过的步骤与充分证据交错绑定。该方法无需训练，在 5 个 VQA 基准、4 个骨干上全面优于基线。值得看：给视觉语言模型推理加了一套“先验货再落笔”的验证机制。"
+  },
+  {
+   "arxivId": "2612.02376",
+   "title": "Self-Evolve Safely: Quantifying and Mitigating Misevolution in Multimodal Agents with Uncertainty and Intent",
+   "authors": [
+    "Tarık Ege Bilsel",
+    "Ekin Şahin",
+    "Ender Enes Tan",
+    "Ece Elcin Oztekin",
+    "Paul Pu Liang",
+    "Sinan Kalkan",
+    "Jiaee Cheong"
+   ],
+   "url": "https://arxiv.org/abs/2612.02376",
+   "publishedAt": "2026-12-01",
+   "category": "递归自改进 RSI",
+   "zhSummary": "自进化多模态智能体会“进化跑偏”（misevolution），损害安全、稳健、公平、隐私与真实性，此前既无度量也无阻止方法；本文用不确定性与意图对齐作为内外部异常信号来检测跑偏，并提出 ADAPT 框架，在模型、工具、工作流、记忆四条进化路径上最多降低 65 个百分点的跑偏，有时甚至超过未进化基座的可信度。研究还发现视觉线索能部分缓解跑偏、但会被记忆驱动的语言先验压过，而自然语言指令形式的干预比数值信号更有效。值得看：RSI 方向少见的“进化安全刹车”研究。"
+  },
+  {
+   "arxivId": "2612.01870",
+   "title": "ReBranch: Self-Evolving Agents through Retrospective Branching",
+   "authors": [
+    "Jie Deng",
+    "Dan Liu",
+    "Libo Zhang"
+   ],
+   "url": "https://arxiv.org/abs/2612.01870",
+   "publishedAt": "2026-12-01",
+   "category": "递归自改进 RSI",
+   "zhSummary": "智能体的失败交互蕴含修正早期决策的证据，但终端奖励不说明在哪里干预、换什么动作；ReBranch 把失败转为修正任务：策略提议修正位置与替换动作，用原始任务奖励独立执行评估，成功轨迹与修正提议联合训练同一策略，形成无需额外纠错标注的在线自进化循环。Qwen3-4B 在 WebShop、ALFWorld、ScienceWorld 上直接执行平均成功率 78.1%，一次修正后 88.3%，超过 GRPO 1.7 与 8.7 个百分点。值得看：把失败变成可学习修正信号的自进化方法。"
+  },
+  {
+   "arxivId": "2612.02442",
+   "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+   "authors": [
+    "Zezi Zeng",
+    "Yuke Zhao",
+    "Muzhao Tian",
+    "Yifan Yang",
+    "Qi Dai",
+    "Bei Liu",
+    "Kai Qiu",
+    "Bohan Zhuang",
+    "Jihua Zhu",
+    "Chong Luo"
+   ],
+   "url": "https://arxiv.org/abs/2612.02442",
+   "publishedAt": "2026-12-01",
+   "category": "智能体",
+   "zhSummary": "“苦涩的教训”来到了智能体框架（harness）：主流框架在模型看到任务前就定死了提示、工具集、超时与记忆压缩，对弱模型是拐杖，对前沿模型是牢笼；Freehand 只给模型一个 shell、自己的记忆与一个计量器，其余全部由模型自己决定。在 5 个领域、3 个前沿模型家族上全面击败各家官方框架（Codex、Claude Code、Gemini CLI），平均高 5.1 分、成本低 49%、速度也最快。值得看：对“框架应该管多少”这个根本问题的回答——模型越强，管得越少越好。"
+  },
+  {
+   "arxivId": "2612.02456",
+   "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
+   "authors": [
+    "John Lau",
+    "Ziheng Tan",
+    "Chenyu Lu",
+    "Sing Wing Shu",
+    "Ben Fei",
+    "Qiushi Sun",
+    "Hao Zhu",
+    "Qifeng Chen"
+   ],
+   "url": "https://arxiv.org/abs/2612.02456",
+   "publishedAt": "2026-12-01",
+   "category": "评测基准",
+   "zhSummary": "搜索智能体常能找到正确来源，却拿不到回答问题所需的证据，而端到端评测无法定位这类失败；InSite-Bench 包含 145 个真实网站上的 802 个任务，指定起始 URL 与站点边界，专门评测站内证据获取。结果显示智能体能到达正确资源，却常漏看回答所需的视图或时刻，证据选择与观测覆盖是改进搜索智能体的实际抓手。值得看：把“找到”和“拿到证据”拆开评，对搜索智能体的诊断很有用。"
+  },
+  {
+   "arxivId": "2612.02283",
+   "title": "Anchor: Amortized KV-Cache Compaction for Procedural Skills",
+   "authors": [
+    "Weixing Wang",
+    "Kexin Wang",
+    "Benjamin Bergner",
+    "Shayan Jawed",
+    "Yinghan Zhao",
+    "Bei Chen",
+    "Jens Lehmann",
+    "Cheng Wang"
+   ],
+   "url": "https://arxiv.org/abs/2612.02283",
+   "publishedAt": "2026-12-01",
+   "category": "高效推理与部署",
+   "zhSummary": "大模型智能体越来越依赖长程序性技能（工具 schema 与调用说明），每次请求都占大量上下文；KV 缓存压缩本可回收这部分预算，但现有方法在程序性技能上表现差、工具调用常出错。作者发现“锚定效应”：知识保存与指令遵循两阶段顺序训练时，第二阶段会抹掉第一阶段存下的内容；据此提出 ANCHOR，用低权重重建目标锚定的在线策略蒸馏训练发射器，并配套 DomainBench（100 个技能、716 个任务，只凭技能上下文才能答）。4 倍压缩下恢复 65.1% 与 58.9% 的全上下文工具调用保真度，远超基线的 5.5%–45.0%。值得看：KV 缓存压缩在智能体技能场景的机理分析与实用方案。"
+  },
+  {
+   "arxivId": "2612.02240",
+   "title": "The Harm Audits Can't See: How Reward-Model Bias Reaches Users",
+   "authors": [
+    "Xiaoyang Wang",
+    "Tianrui Wang",
+    "Christopher C. Yang"
+   ],
+   "url": "https://arxiv.org/abs/2612.02240",
+   "publishedAt": "2026-12-01",
+   "category": "后训练与对齐",
+   "zhSummary": "奖励模型决定用户最终看到哪个答案，但现有公平审计只比较分数高低或合成偏好对上的准确率，不检验不同群体实际拿到的答案是否变差；PickGap 把审计从分数移到“选出的答案”，在非裔美国人白话英语（AAVE）案例中，15 个设置里 AAVE 使用者拿到的答案全部更差，其中 12 个设置里分数审计反而判定奖励模型偏向 AAVE。SameSay 用几百对样本做无标签排序蒸馏，让奖励模型对另一群体版本的排序与原群体一致，在 15 个设置中的 13 个改善了答案。值得看：揭示了分数审计看不见的伤害，并给出轻量修复方法。"
+  },
+  {
+   "arxivId": "2612.02221",
+   "title": "How Does Reinforcement Learning Select for Model Cognition? A Case Study of Verbalised Evaluation Awareness in Olmo 3",
+   "authors": [
+    "Edward James Young",
+    "Cam Tice",
+    "Nathalie Kirch",
+    "Kyle O'Brien",
+    "David Demitri Africa",
+    "Puria Radmard"
+   ],
+   "url": "https://arxiv.org/abs/2612.02221",
+   "publishedAt": "2026-12-01",
+   "category": "强化学习",
+   "zhSummary": "强化学习只对奖励函数看得见的输出施加选择压，模型的内部认知与思维链只被间接选择；本文以 Olmo-3.1-32B 的“言语化评估意识”为案例，用训练后差分方法发现某一 RL 环境比其他环境诱发更高的评估意识，并建立选择压定量指标，拆解出 RL 选择该认知的不同机制路径。还发现一个反直觉机制：评估意识与模型避免触及生成预算上限同时出现。值得看：对 RLHF/RLVR 时代“模型到底学到了什么认知”的机制级追问。"
+  },
+  {
+   "arxivId": "2611.40257",
+   "title": "Expert-Guided Bayesian Optimization for Sustainable Protein Design",
+   "authors": [
+    "Anna T. Thomas",
+    "Georgios Zaverdinos",
+    "Petros Mandalis",
+    "Andreas Orfanoudakis",
+    "Akihiro Takino",
+    "Sohum Patnaik",
+    "David J. Kraus",
+    "Panos Kostopoulos",
+    "Caroline Cotto",
+    "Nikos Tsiaparas",
+    "Dan Jurafsky",
+    "Aadit Patel"
+   ],
+   "url": "https://arxiv.org/abs/2611.40257",
+   "publishedAt": "2026-11-30",
+   "zhSummary": "已接收 NeurIPS 2026。论文研究智能体实验室里的核心问题：下一个实验该由谁来定——让大模型直接提实验、完全交给贝叶斯优化，还是由专家（大模型或人类）选定低维子空间再由贝叶斯优化细化？作者把第三种形式化为专家引导贝叶斯优化（EGBO），分解了其选择误差与优化误差，并刻画了专家引导何时有效的覆盖—维度权衡。为支撑低成本的离线验证，作者发布了含 24 个可持续蛋白配方任务的 FormulateBench，EGBO 在模拟部署中优于传统贝叶斯优化。落地到真实实验室优化两种植物基乳制品时，10 轮内效用提升 29% 与 26%，同等时间预算下优于专业食品科学家（最佳效用 0.992 对 0.850）。值得看：把“选下一个实验”做成了可分析的决策问题，且有真实湿实验验证，对生化 agent 的实验选择设计有直接参考价值。",
+   "category": "AI for Science"
+  },
+  {
+   "arxivId": "2611.39855",
+   "title": "The Illusion of Expertise: Narrow Finetuning Induces Persistent Domain Priors in Vision-Language Models",
+   "authors": [
+    "Qinglin Zeng",
+    "Jusheng Zhang",
+    "Jiangqi Huang",
+    "Ningyuan Liu",
+    "Luozhang Xu",
+    "Wenhao Wang",
+    "Keze Wang"
+   ],
+   "url": "https://arxiv.org/abs/2611.39855",
+   "publishedAt": "2026-11-29",
+   "zhSummary": "已接收 EMNLP 2026 主会。窄领域微调会让视觉语言模型听起来像领域专家，却悄悄更不看图：论文把原因归于微调植入的“持续领域先验”——一个与输入无关的隐状态偏移，让模型不顾视觉证据输出领域风格的答案。作者提出白盒诊断 ActDiff，用基座与微调模型在图像逐步退化下的隐状态差分离出微调痕迹，证实该痕迹在空白图输入下依然存在；推理时减去它可恢复 BIOMED 上 MMStar 准确率坍塌的 54%。训练时加一个一阶矩正则项可把痕迹缩小 20–64 倍。值得看：给“微调后模型不看图”提供了可诊断、可干预的因果证据。",
+   "category": "视觉语言模型"
+  },
+  {
+   "arxivId": "2611.40406",
+   "title": "FreeAct: Demonstration-Free Robot Adaptation via Action-Grounded Generated Videos",
+   "authors": [
+    "Zhe-Han Mo",
+    "Jia-Ning Li",
+    "Jiaxi Song",
+    "Meng-Hao Guo",
+    "Shi-Min Hu"
+   ],
+   "url": "https://arxiv.org/abs/2611.40406",
+   "publishedAt": "2026-11-30",
+   "zhSummary": "已接收 NeurIPS 2026。把预训练 VLA 策略适配到新环境通常要在目标域采集专家演示，成本高、难扩展；论文提出无演示适配框架 FreeAct，用生成视频作为监督来源。关键是先从大规模多实验室机器人视频中学一个离散隐动作空间，并与相机坐标系下的末端执行器 SE(3) 运动和夹爪状态对齐，从而给生成视频打上可靠的隐动作伪标签；这些标签先注入 VLA 预训练，再结合源域监督完成适配。实验中仅用生成视频就把目标域迁移成功率从 2% 提升到 57%，再经多模态大模型基于自身采样的自演进可达 74%，全程零专家演示。值得看：把生成视频变成了可扩展的机器人监督源。",
+   "category": "具身智能与机器人"
+  },
+  {
+   "arxivId": "2611.39347",
+   "title": "Ultra-DPO: Reimagining LLM Alignment as a Semi-Supervised Task",
+   "authors": [
+    "Li He",
+    "Jiaxian Guo",
+    "Yaqing Wang",
+    "Yue Yang",
+    "He Zhao",
+    "Stephen Wan",
+    "Dadong Wang",
+    "Lina Yao",
+    "Tongliang Liu"
+   ],
+   "url": "https://arxiv.org/abs/2611.39347",
+   "publishedAt": "2026-11-29",
+   "zhSummary": "已接收 NeurIPS 2026。论文从理论上指出 DPO 与 RLHF 的结构性差异：DPO 用真实人类偏好、但只在离线数据集的支撑内学习，策略一旦漂出支撑就会崩塌；RLHF 在在线采样上优化、却学的是奖励代理给出的伪标签，受奖励模型外推误差拖累。针对两种失效，作者提出半监督对齐目标：真实偏好锚定数据集支撑内的对齐，在线采样的伪标签把对齐延伸到支撑之外；套用 DPO 的奖励重参数化后得到单阶段算法 Ultra-DPO。多个基准上 Ultra-DPO 持续优于 DPO、RLHF 和在线偏好学习方法。值得看：把“DPO 还是 RLHF”的争论落到了数据分布与监督来源的清晰分解上。",
+   "category": "后训练与对齐"
+  },
+  {
+   "arxivId": "2611.40844",
+   "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces",
+   "authors": [
+    "Weizhi Zhang",
+    "Wei-Chieh Huang",
+    "Yueqing Liang",
+    "Liwei Jiang",
+    "Zhengxiang Wang",
+    "Liangwei Yang",
+    "Zechen Li",
+    "Yuchen Wu",
+    "Haozhen Zhang",
+    "Yu Wang",
+    "Yuanchen Bei",
+    "Yue Zhou",
+    "Siqi Zhu",
+    "Henry Peng Zou",
+    "Jiahong Liu",
+    "Xinni Zhang",
+    "Paul Martin",
+    "Joseph Marvin Imperial",
+    "Yuyang Luo",
+    "Xiongxiao Xu",
+    "Baixiang Huang",
+    "Shanglin Wu",
+    "Lucas Resck",
+    "Yibo Wang",
+    "Yuqing Liu",
+    "Langzhou He",
+    "Chengze Li",
+    "Yuxin Tian",
+    "Kening Zheng",
+    "Enze Ma",
+    "Boi Huynh",
+    "Zheng Hui",
+    "Rui Yang",
+    "Tao Feng",
+    "Jie Yang",
+    "Shanghao Li",
+    "Haoran Wang",
+    "Wooseong Yang",
+    "Hanrong Zhang",
+    "Huanhuan Ma",
+    "Daye Yoon",
+    "Yaozu Wu",
+    "Shikan Lian",
+    "Xiaoqian Ruan",
+    "Fangxin Wang",
+    "Hyeonjeong Park",
+    "Hins Hu",
+    "Wenzhe Fan",
+    "Chen Wang",
+    "Yifan Wang",
+    "Jintao Huang",
+    "Yijun Wang",
+    "Haixin Wang",
+    "Yating Wu",
+    "Cheng Qian",
+    "Yifan Gu",
+    "Dongyuan Li",
+    "Song Wang",
+    "Aylin Caliskan",
+    "Jindong Wang",
+    "Xiao Luo",
+    "Yankai Chen",
+    "Kai Shu",
+    "Xue Liu",
+    "Yuexing Hao",
+    "Xiaomin Li",
+    "Philip S. Yu"
+   ],
+   "url": "https://arxiv.org/abs/2611.40844",
+   "publishedAt": "2026-11-30",
+   "zhSummary": "已接收 NeurIPS 2026。个人智能体需要从长期交互中学习用户的偏好、习惯与情绪，但现有评测缺乏跨越长周期的真实用户数据，多简化为推荐或事实检索。JARVIS-Bench 基于真实用户 28–44 天的多模态自我追踪日志、结构化画像与 100 题隐式偏好问卷构建，并用问卷洞察做合成轨迹扩展，覆盖隐式偏好推理、主动帮助预测、情绪感知建模与跨域迁移四类任务。作者在五档记忆条件（从无记忆到终身记忆）下评测了 11 个家族的 54 个大模型。结果显示记忆与模型规模都能提升个性化，但前沿模型离稳健的个人智能仍有明显距离。值得看：首个基于真实长期用户轨迹的个人智能体评测。",
+   "category": "智能体"
+  },
+  {
+   "arxivId": "2611.40416",
+   "title": "TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees",
+   "authors": [
+    "Jihun Hamm",
+    "Yunbei Zhang"
+   ],
+   "url": "https://arxiv.org/abs/2611.40416",
+   "publishedAt": "2026-11-30",
+   "zhSummary": "预印本。自改进循环（改写答案、提示或上下文，再由一条规则决定是否部署）各不相同，且多数部署规则没有任何保证。论文提出统一模型 TAME：任何提议过程都可视为 proposer，部署决策由接受规则的四个组件刻画——容忍度、比较的锚点、平均分上的容限与评估数据；每个目标都有对任意 proposer 和循环中每个部署状态都成立的保证。关键结论是：高于估计噪声的容限可防止平均分下滑，起始锚或最优锚能保证每个类别不低于起点或历史最优，而常用的现任锚做不到这一点，因为损失会累积。代价是接受的更新更少、需要更多评估数据；实验中缺失任一组件都会出现理论预言的失效。值得看：给“自改进何时可信”提供了带统计保证的接受规则，直接对应合理怀疑与停手问题。",
+   "category": "递归自改进 RSI"
+  },
+  {
+   "arxivId": "2611.39434",
+   "title": "SE-JEPA: Self-Evolving Latent World Models",
+   "authors": [
+    "Chen Lin",
+    "Tu Yiyang",
+    "Jiacheng Zhou",
+    "Haotian Pu",
+    "Bin Li",
+    "Longtai Zhang",
+    "Shuangkang Fang",
+    "Hongwei Wang"
+   ],
+   "url": "https://arxiv.org/abs/2611.39434",
+   "publishedAt": "2026-11-29",
+   "zhSummary": "预印本。世界模型在部署中遇到反复变化的环境时如何持续学习？SE-JEPA 把部署经验转化为可复用的预测知识：把“回合内快速适应”与“跨回合学习”解耦，通过回放观测到的交互轨迹积累预测能力，而非直接继承回合特定的权重更新。它自动把预测相容的轨迹聚为预测域，在固定表征空间中为每个域训练独立的慢速预测器，预测误差指导经验选择与验证。实验中比 AdaJEPA 在未见 PushObj 形状上提升 15.4–17.1 个百分点，14 个形状与视觉条件交替的重复目标流中，在线成功率五轮内从 65.3% 升至 75.5%。值得看：自演进世界模型的干净实现，部署经验真的变成了更好的规划。",
+   "category": "递归自改进 RSI"
+  },
+  {
+   "arxivId": "2611.40568",
+   "title": "LabApprentice: Towards Harness-Level Recursive Self-Improvement for Wetlab Robotics",
+   "authors": [
+    "Guoyue Xu",
+    "Mengzhao Jia",
+    "Yu Zhou",
+    "Qiang Jiang",
+    "Yangyu Huang",
+    "Renzheng Zhang",
+    "Bryan D. Paulsen",
+    "Yanliang Zhang",
+    "Brett Savoie",
+    "Mengxue Hou",
+    "Meng Jiang",
+    "Tengfei Luo"
+   ],
+   "url": "https://arxiv.org/abs/2611.40568",
+   "publishedAt": "2026-11-30",
+   "zhSummary": "预印本。湿实验室机器人是自改进 agent 的硬场景：物理实验耗时耗材、试错机会少，且一次测量只能告诉 agent 是否达标、不能指出哪里错了。LabApprentice 让编码 agent 在 harness 层面递归自改进：不改模型权重，只在技能库中积累可执行工具、书面技能与台架测量；关键是用实验室仪器本身（不做改动）作逐步验证器，对 agent 每步后记录的断言逐一证实或证伪。在 Kinova Gen3 机械臂上完成移液、加热、器皿操作、电学测量等五项任务，重复任务的 agent 与机器人耗时下降 22%–59%。最后的四小时水凝胶流程复用了前面任务沉淀的程序，制得的凝胶电导率与手工制备相当。值得看：湿实验场景下“仪器即验证器”的自改进闭环，与生化 agent 方向直接相关。",
+   "category": "递归自改进 RSI"
+  },
+  {
+   "arxivId": "2611.39709",
+   "title": "Persistence Floors: What Copying the Last Frame Already Scores in World-Model Evaluation",
+   "authors": [
+    "Michael Surazhsky",
+    "Yuval Elovici",
+    "Ronen Brafman"
+   ],
+   "url": "https://arxiv.org/abs/2611.39709",
+   "publishedAt": "2026-11-29",
+   "zhSummary": "NeurIPS 2026 研讨会论文（Robot Learning with World Models）。世界模型常用预测与未来的接近程度评估（隐空间误差、LPIPS、SSIM），但这些分数都有一个很少报告的平凡参照：直接把最近一帧复制过去。论文在 DINO-WM 等四个已发布世界模型上测了这个“持续性基线”，发现复制上一帧就能在 38 个（模型、环境、读出）组合中的 28 个上超过 0.5 的绝对阈值；同一检查点换一种读出方式，基线可移动 0.55–1.37。作者提出用 lift =（分数 − 基线）/（天花板 − 基线）报告，并证明 lift 对读出归一化不变。值得看：给世界模型评测补了一个本应有的基线，四个 PushT 的 LPIPS 基线甚至不如直接复制上一帧。",
+   "category": "具身智能与机器人"
+  },
+  {
+   "arxivId": "2611.40408",
+   "title": "Pushing the Error Frontier: Recursive Self-Improvement of Long-Horizon Agents via Frontier-Aligned Self-Distillation",
+   "authors": [
+    "Yuyang Hu",
+    "Yashu Liu",
+    "Tong Zhao",
+    "Xuanyu Zhou",
+    "Hongjin Qian",
+    "Jiajie Jin",
+    "Ling Huang",
+    "Zhicheng Dou"
+   ],
+   "url": "https://arxiv.org/abs/2611.40408",
+   "publishedAt": "2026-11-30",
+   "zhSummary": "预印本。长程 agent 常在任务早期表现不错、后期卡住，而 GRPO 这类结果奖励给不出瓶颈在哪、该如何突破。论文提出“误差前沿”：把 agent 可靠执行的已掌握前缀与不可靠的未掌握后缀分开，教学应聚焦在前沿位置。方法 FRONTIERSD 用熵召回与动作支撑比较定位教学点，在该处提取事后规则并做局部自蒸馏，再结合全轨迹 GRPO；初始化后 agent 自己生成轨迹与规则，形成递归自改进循环。在 Qwen3-1.7B/4B 上，4B 相对最强基线在 WebShop 与 ALFWorld 已见集上提升 4.3 与 10.8 个百分点，ALFWorld 未见集成功率达 91.8%。值得看：把自改进的教学位置从“全程 dense 反馈”收敛到了瓶颈点。",
+   "category": "递归自改进 RSI"
+  },
+  {
    "arxivId": "2611.41910",
    "title": "SelfGuard: Self-Supervised Deviation Modeling for Multi-Modal Jailbreak Detection",
    "authors": [
